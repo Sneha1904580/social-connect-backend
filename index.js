@@ -23,6 +23,11 @@ app.use("/api/uploads", express.static("uploads"));
 
 // Connect to MongoDB
 mongoConnection();
+app.get("/test", (req, res) => {
+  res.send("hello world");
+  console.log("test route hit");
+});
+
 
 // Start server
 const PORT = process.env.PORT || 5000;
