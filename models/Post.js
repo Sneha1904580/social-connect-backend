@@ -2,48 +2,22 @@ import mongoose from "mongoose";
 
 const postSchema = new mongoose.Schema(
   {
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "user",
-     
-    },
-
-    caption: {
-      type: String,
-      required: true,
-    },
-
-    media:[ {
-      mediaType: {
-        type: String,
-      },
-      mediaUrl: {
-        type: String,
-      },
-    }],
-
-    likes: [
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    caption: { type: String, required: true },
+    media: [
       {
-        likedBy: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "user",
-        },
+        mediaType: String,
+        mediaUrl: String,
+        publicid: String,
       },
+    
     ],
-
-    likesCount: {
-      type: Number,
-      default: 0,
-    },
-
-    commentsCount: {
-      type: Number,
-      default: 0,
-    },
-
-    location: {
-      type: String,
-    },
+    likes: [
+      { likedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" } },
+    ],
+    likesCount: { type: Number, default: 0 },
+    commentsCount: { type: Number, default: 0 },
+    location: { type: String },
   },
   { timestamps: true }
 );
