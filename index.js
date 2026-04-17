@@ -9,12 +9,13 @@ import cookieParser from 'cookie-parser';
 dotenv.config();
 
 const app = express();
-app.use(express.json());
-
 app.use(cors({
   origin: ['https://social-connect-frontend-4mxu.vercel.app','http://localhost:5173','http://localhost:5174'],
   credentials: true
 }));
+app.use(express.json());
+
+
 
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);
